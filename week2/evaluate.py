@@ -20,11 +20,14 @@ Sarvam AI Startup — Week 2 End-to-End Evaluation Script.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import statistics
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+os.environ.setdefault("MPLCONFIGDIR", str(Path(__file__).resolve().parent / ".mpl_cache"))
 
 import matplotlib
 matplotlib.use("Agg")
