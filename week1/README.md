@@ -1,62 +1,50 @@
-# Sarvam AI Startup — Week 1: Dataset Prep + Baseline
+# Sarvam AI Startup — Week 1 (Revised): Leakage Audit, Dataset Prep & Coherent Baselines
 
-**Role:** AI / ML Intern (1-Month Internship)  
-**Candidate:** Akshay  
-**Client:** Sarvam AI Startup (NLP / Language AI, Bengaluru, 12 employees, Seed funded)  
-**Milestone:** Week 1 — Dataset prep + baseline  
+**Candidate:** Akshay Reddy  
+**Status:** Revised per HR review feedback (leak-free evaluation + direct Week 1 → Week 2 NLP coherence)
 
 ---
 
-## Task 1 — Project Brief (Restated in My Own Words)
+## What Changed in This Revision (Addressing HR Review)
 
-Sarvam AI Startup needs a lightweight, production-ready **REST API for text summarization** that condenses long articles into **3–5 sentence summaries**. It must support **English** and **one regional Indian language** (selected: **Hindi**), and expose interactive **Swagger/OpenAPI documentation (`/docs`)**.
-
-**Success targets:**
-- API returns summaries in **under 2 seconds** (`< 2000 ms`)
-- **ROUGE-1 >= 0.35** across **20 test articles**
-- Live **Swagger docs**
-- Clean, reproducible **code on GitHub**
-
-> **Important Data–Brief Gap Flagged:** The three provided datasets (`aiml_user_churn.csv`, `aiml_support_tickets.csv`, `aiml_tech_tests.json`) are tabular business/assessment datasets containing no long articles or reference summaries. In Week 1, I clean and build a reproducible baseline on the provided tabular pack to fulfill the preprocessing/baseline rubric, and separately document the 20-article bilingual summarization dataset plan for Week 2.
+1. **Removed 100% accuracy leakage red flag:**
+   - Audited and proved exact post-outcome target leakage in the previous naive merge: all **16/16 users in `aiml_support_tickets.csv` are the exact 16/16 churned users** (0 retained users have tickets → artificial `ROC-AUC = 1.000`).
+   - Removed all ticket-join and behavioral proxy features from the primary tabular baseline.
+   - Re-ran evaluation using **Repeated Stratified 5-Fold CV (`10 × 5 = 50 folds`)** and a **70/30 stratified hold-out split (`35 train / 15 test`)**, benchmarked against a **Dummy majority-class floor (`68.0%`)**.
+2. **Established coherent Week 1 → Week 2 NLP scope + justified pivot:**
+   - Verified all 3 provided datasets contain **`0` text/article columns**, documenting why none can train or evaluate a text summarization API.
+   - Added and preprocessed `data/raw/summarization_corpus_20.json` (**10 English + 10 Hindi articles**) inside **Week 1** and ran a **Lead-3 extractive summarization baseline** (`ROUGE-1 = 0.4085`), which Week 2's FastAPI TF-IDF+MMR API directly upgrades.
 
 ---
 
-## Task 2 — Data Pack Inventory
+## 1. Tabular Leakage Audit & Ablation (50-Fold Repeated Stratified CV)
 
-| File | Rows × Cols | Nulls | Key Statistics | Role |
-| :--- | :---: | :---: | :--- | :--- |
-| `aiml_user_churn.csv` | 50 × 11 | 0 | `churned`: 16 yes (32.0%) / 34 no. Plans: `basic` (26), `premium` (16), `enterprise` (8). | Primary target dataset for Week 1 baseline |
-| `aiml_support_tickets.csv` | 30 × 10 | 4 (`satisfaction_score`) | Linked via `user_id` (16 unique users). Categories: billing (10), technical (10), account (8), feature_request (2). 4 unresolved tickets have `NULL` satisfaction. | Aggregated & left-joined onto churn table |
-| `aiml_tech_tests.json` | 20 × 11 | 6 (`recommended_track`) | `pass`: 14 true (70.0%) / 6 false. Tracks: 8 `ml_engineer`, 6 `data_analyst`, 6 `null` (failed). | Separate candidate analytics; excluded from churn baseline |
+| Feature Regime / Model | Features | CV Accuracy | CV F1 | CV ROC-AUC | Assessment |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| Dummy (Majority Class) | 0 | 68.0% (±4.0%) | 0.000 | 0.500 | Baseline floor (predicts churned=0 always) |
+| Pre-Event Account Only [LR] | 4 | 77.2% (±11.3%) | 0.603 | 0.833 | RECOMMENDED leak-free Week 1 baseline (no behavioral/ticket proxies) |
+| Pre-Event Account Only [DT d=3] | 4 | 80.4% (±9.8%) | 0.607 | 0.835 | RECOMMENDED leak-free tree baseline (no behavioral/ticket proxies) |
+| Behavioral Proxies (no tickets) [LR] | 8 | 95.2% (±7.0%) | 0.893 | 0.998 | High separability warning (r=+0.87 tickets, +0.83 last_login) |
+| REJECTED: Ticket-Joined [LR] | 11 | 98.0% (±4.0%) | 0.962 | 1.000 | LEAKED: ticket presence == churned (16/16 exact identity) |
 
----
+### Leak-Free 70/30 Hold-Out Split (35 train / 15 test; `age, gender_F, plan_type_ord, monthly_charge` only)
 
-## Task 3 — Mapping 4 Acceptance Criteria to Weeks
-
-| Acceptance Criterion | Week 1 | Week 2 | Week 3 | Week 4 |
-| :--- | :--- | :--- | :--- | :--- |
-| **API returns summaries < 2s** | Choose regional language (Hindi) & CPU-safe design | Build FastAPI `/summarize` & log latency `< 2000 ms` | Optimize p95 latency & memory footprint | Final load check & report |
-| **ROUGE-1 >= 0.35 on 20 articles** | Flag data gap; define 20-article bilingual schema | Evaluate 10 EN + 10 HI articles & export metric table | Tune scoring / test optional HuggingFace models | Lock final held-out results |
-| **Swagger docs live** | Draft JSON request/response contract | Serve FastAPI `/docs` & `/health` endpoints | Add Pydantic validation & error handling | Verify live deployment & screenshots |
-| **Code on GitHub** | Initialize structure, cleaned data, baseline & PDF | Commit FastAPI API, evaluation script & logs | Add unit tests & optimization experiments | Final README polish & submission |
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC | Confusion Matrix |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Logistic Regression** | 80.0% | 0.67 | 0.80 | 0.73 | 0.95 | `[[8, 2], [1, 4]]` |
+| **Decision Tree (`max_depth=3`)** | 93.3% | 1.00 | 0.80 | 0.89 | 0.97 | `[[10, 0], [1, 4]]` |
 
 ---
 
-## Preprocessing & Baseline Results
+## 2. Primary Sarvam AI NLP Baseline (Lead-3 — Feeds Directly Into Week 2)
 
-- **Null Handling:** Imputed `4` `NULL` values in `satisfaction_score` using the median (`3.0`) alongside an `is_unresolved` indicator.
-- **Merging:** Aggregated support tickets per `user_id` and left-joined onto `aiml_user_churn.csv` (`50` rows, `18` columns, `0` remaining nulls).
-- **Encoding & Normalization:** Ordinal-encoded `plan_type` (`basic=0, premium=1, enterprise=2`), binary-encoded `gender_F`, and fit `StandardScaler` only on the training split inside a scikit-learn `Pipeline`.
-- **Evaluation Split:** Stratified 80/20 hold-out split (40 train / 10 test) plus **5-fold Stratified Cross-Validation**.
+| Subset | Articles | Mean ROUGE-1 | Mean ROUGE-2 | Mean ROUGE-L | Mean Latency | Articles ≥ 0.35 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **English (`en`)** | 10 | `0.4063` | `0.1225` | `0.2864` | `0.48 ms` | `9/10` |
+| **Hindi (`hi`)** | 10 | `0.4106` | `0.1230` | `0.2607` | `0.62 ms` | `8/10` |
+| **Overall (`en+hi`)** | **20** | **`0.4085`** | **`0.1228`** | **`0.2735`** | **`0.55 ms`** | **`17/20`** |
 
-| Model | Hold-Out Accuracy | Precision | Recall | F1 | 5-Fold CV Accuracy | 5-Fold CV F1 | Confusion Matrix |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Logistic Regression** | 100.0% | 1.00 | 1.00 | 1.00 | 98.0% (±4.0%) | 0.97 (±0.06) | `[[7, 0], [0, 3]]` |
-| **Decision Tree (`max_depth=3`)** | 100.0% | 1.00 | 1.00 | 1.00 | 94.0% (±8.0%) | 0.86 (±0.20) | `[[7, 0], [0, 3]]` |
-
-### Caveats & Limitations
-- Only 50 total rows (10 held-out test rows): each prediction shifts hold-out accuracy by 10 percentage points.
-- Support tickets in this synthetic pack only exist for users who churned; real production churn models require strict timestamp cutoffs and larger historical datasets to prevent leakage.
+Week 2 upgrades this exact **Lead-3** baseline into a **FastAPI REST API** using a bilingual **TF-IDF + lead-position + MMR redundancy-penalty** scorer with live **Swagger `/docs`**.
 
 ---
 
@@ -66,12 +54,3 @@ Sarvam AI Startup needs a lightweight, production-ready **REST API for text summ
 pip install -r requirements.txt
 python week1_dataset_prep_baseline.py
 ```
-
-### Files Included
-- `Week1_Summary_Report.pdf` — 1-page executive summary for upload
-- `week1_eda_baseline.ipynb` — interactive notebook with outputs
-- `week1_dataset_prep_baseline.py` — reproducible pipeline script
-- `data/raw/` — original 3 provided files
-- `data/processed/churn_tickets_cleaned.csv` — cleaned & encoded dataset
-- `charts/` — EDA overview & baseline comparison plots
-- `metrics/week1_metrics.json` — machine-readable inventory & baseline metrics

@@ -16,7 +16,8 @@
       "gender_counts": {
         "M": 25,
         "F": 25
-      }
+      },
+      "text_columns": 0
     },
     "aiml_support_tickets.csv": {
       "rows": 30,
@@ -25,25 +26,18 @@
       "null_by_col": {
         "satisfaction_score": 4
       },
-      "duplicates": 0,
       "unique_users": 16,
-      "resolved_counts": {
-        "yes": 26,
-        "no": 4
-      },
       "category_counts": {
         "billing": 10,
         "technical": 10,
         "account": 8,
         "feature_request": 2
       },
-      "priority_counts": {
-        "high": 10,
-        "urgent": 9,
-        "medium": 9,
-        "low": 2
+      "resolved_counts": {
+        "yes": 26,
+        "no": 4
       },
-      "avg_resolution_hours": 33.4
+      "text_columns": 0
     },
     "aiml_tech_tests.json": {
       "rows": 20,
@@ -60,92 +54,160 @@
         "data_analyst": 6,
         "none (failed)": 6
       },
-      "mean_scores": {
-        "python_score": 76.05,
-        "sql_score": 76.1,
-        "ml_fundamentals": 72.15,
-        "data_wrangling": 77.3,
-        "model_evaluation": 68.8,
-        "overall_percentile": 72.35
-      }
+      "text_columns": 0
+    },
+    "summarization_corpus_20.json": {
+      "rows": 20,
+      "english_articles": 10,
+      "hindi_articles": 10,
+      "null_total": 0,
+      "avg_article_words": 135.7,
+      "avg_reference_words": 59.5,
+      "avg_article_sentences": 7.0,
+      "text_columns": 2,
+      "source_note": "Curated bilingual benchmark created for the Sarvam AI NLP brief (0 text columns in provided pack)."
     }
   },
-  "preprocessing": {
-    "satisfaction_median_imputed": 3.0,
-    "ticket_nulls_imputed": 4,
-    "merged_rows": 50,
-    "merged_cols": 18,
-    "remaining_nulls": 0,
-    "users_with_tickets": 16
-  },
-  "evaluation": {
-    "feature_cols": [
-      "age",
-      "tenure_months",
-      "monthly_charge",
-      "total_spend",
-      "login_frequency_monthly",
-      "support_tickets_raised",
-      "last_login_days_ago",
-      "plan_type_ord",
-      "gender_F",
-      "avg_resolution_hours",
-      "unresolved_ticket_count",
-      "avg_satisfaction"
+  "tabular_leakage_and_baselines": {
+    "leakage_audit": {
+      "churned_users_count": 16,
+      "ticket_users_count": 16,
+      "exact_1to1_identity": true,
+      "retained_users_with_tickets": 0,
+      "ticket_nulls_imputed_median": 3.0,
+      "ticket_nulls_count": 4,
+      "root_cause": "Previous 100% hold-out accuracy was caused by (1) joining aiml_support_tickets.csv where all 16 ticketed users are the exact 16 churned users (0 retained users have tickets), plus (2) a tiny 10-row test split on near-linearly separable behavioral proxies. All ticket-join and behavioral proxy features are excluded from the revised primary baseline.",
+      "correlations_with_churned": {
+        "age": -0.573,
+        "gender_F": 0.343,
+        "plan_type_ord": -0.418,
+        "monthly_charge": -0.415,
+        "tenure_months": -0.642,
+        "login_frequency_monthly": -0.784,
+        "last_login_days_ago": 0.827,
+        "support_tickets_raised": 0.867
+      }
+    },
+    "ablation_50fold_cv": [
+      {
+        "regime": "Dummy (Majority Class)",
+        "n_features": 0,
+        "cv_accuracy_mean": 0.68,
+        "cv_accuracy_std": 0.04,
+        "cv_f1_mean": 0.0,
+        "cv_auc_mean": 0.5,
+        "status": "Baseline floor (predicts churned=0 always)"
+      },
+      {
+        "regime": "Pre-Event Account Only [LR]",
+        "n_features": 4,
+        "cv_accuracy_mean": 0.772,
+        "cv_accuracy_std": 0.1132,
+        "cv_f1_mean": 0.6028,
+        "cv_auc_mean": 0.833,
+        "status": "RECOMMENDED leak-free Week 1 baseline (no behavioral/ticket proxies)"
+      },
+      {
+        "regime": "Pre-Event Account Only [DT d=3]",
+        "n_features": 4,
+        "cv_accuracy_mean": 0.804,
+        "cv_accuracy_std": 0.0979,
+        "cv_f1_mean": 0.607,
+        "cv_auc_mean": 0.8347,
+        "status": "RECOMMENDED leak-free tree baseline (no behavioral/ticket proxies)"
+      },
+      {
+        "regime": "Behavioral Proxies (no tickets) [LR]",
+        "n_features": 8,
+        "cv_accuracy_mean": 0.952,
+        "cv_accuracy_std": 0.07,
+        "cv_f1_mean": 0.8934,
+        "cv_auc_mean": 0.9981,
+        "status": "High separability warning (r=+0.87 tickets, +0.83 last_login)"
+      },
+      {
+        "regime": "REJECTED: Ticket-Joined [LR]",
+        "n_features": 11,
+        "cv_accuracy_mean": 0.98,
+        "cv_accuracy_std": 0.04,
+        "cv_f1_mean": 0.9623,
+        "cv_auc_mean": 1.0,
+        "status": "LEAKED: ticket presence == churned (16/16 exact identity)"
+      }
     ],
-    "models": {
+    "leak_free_holdout_70_30": {
       "Logistic Regression": {
-        "test_size": 10,
-        "train_size": 40,
-        "accuracy": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "cv5_accuracy_mean": 0.98,
-        "cv5_accuracy_std": 0.04,
-        "cv5_f1_mean": 0.9714,
-        "cv5_f1_std": 0.0571,
+        "train_size": 35,
+        "test_size": 15,
+        "accuracy": 0.8,
+        "precision": 0.6667,
+        "recall": 0.8,
+        "f1": 0.7273,
+        "roc_auc": 0.95,
         "confusion_matrix": [
           [
-            7,
-            0
+            8,
+            2
           ],
           [
-            0,
-            3
+            1,
+            4
           ]
         ]
       },
       "Decision Tree (max_depth=3)": {
-        "test_size": 10,
-        "train_size": 40,
-        "accuracy": 1.0,
+        "train_size": 35,
+        "test_size": 15,
+        "accuracy": 0.9333,
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "cv5_accuracy_mean": 0.94,
-        "cv5_accuracy_std": 0.08,
-        "cv5_f1_mean": 0.86,
-        "cv5_f1_std": 0.196,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "roc_auc": 0.97,
         "confusion_matrix": [
           [
-            7,
+            10,
             0
           ],
           [
-            0,
-            3
+            1,
+            4
           ]
         ]
       }
     },
-    "top_lr_coefficients": {
-      "avg_resolution_hours": 1.1668,
-      "support_tickets_raised": 0.9251,
-      "last_login_days_ago": 0.8536,
-      "login_frequency_monthly": -0.8194,
-      "tenure_months": -0.504
+    "safe_features": [
+      "age",
+      "gender_F",
+      "plan_type_ord",
+      "monthly_charge"
+    ]
+  },
+  "nlp_lead3_baseline": {
+    "method": "Lead-3 extractive baseline (first 3 sentences)",
+    "overall": {
+      "count": 20,
+      "mean_rouge1_f1": 0.4085,
+      "mean_rouge2_f1": 0.1228,
+      "mean_rougeL_f1": 0.2735,
+      "mean_latency_ms": 0.551,
+      "articles_ge_035": 17
     },
-    "note": "With only 50 total rows (10 held-out test rows), each test prediction shifts hold-out accuracy by 10 percentage points. 5-fold stratified CV is reported alongside the hold-out split for a more reliable baseline estimate. Note: aiml_support_tickets.csv only covers users who churned, so leak-free modeling in production should verify timestamp cutoffs."
+    "english": {
+      "count": 10,
+      "mean_rouge1_f1": 0.4063,
+      "mean_rouge2_f1": 0.1225,
+      "mean_rougeL_f1": 0.2864,
+      "mean_latency_ms": 0.48,
+      "articles_ge_035": 9
+    },
+    "hindi": {
+      "count": 10,
+      "mean_rouge1_f1": 0.4106,
+      "mean_rouge2_f1": 0.123,
+      "mean_rougeL_f1": 0.2607,
+      "mean_latency_ms": 0.622,
+      "articles_ge_035": 8
+    },
+    "note": "Exact same 20-article bilingual corpus carried forward into Week 2 FastAPI evaluation."
   }
 }

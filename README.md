@@ -1,4 +1,4 @@
-# Sarvam AI Startup — AI/ML Internship Repository
+# Sarvam AI Startup — AI/ML Internship Repository (Revised)
 
 **Candidate:** Akshay Reddy (`gakshayreddy2006-cmd`)  
 **Program:** Cynaris 1-Month AI / ML Internship  
@@ -6,30 +6,21 @@
 
 ---
 
-## Repository Structure
+## Repository Structure (Coherent Week 1 → Week 2 Pipeline)
 
 | Folder | Milestone | Key Deliverables | Status |
 | :--- | :--- | :--- | :---: |
-| [`week1/`](./week1/) | **Week 1 — Dataset Prep + Baseline** | Restated brief, 3-file data pack inventory, 4-week acceptance mapping, cleaned & merged dataset (`churn_tickets_cleaned.csv`), Logistic Regression & Decision Tree baselines, notebook, charts, and 1-page PDF (`Week1_Summary_Report.pdf`). | Complete |
-| [`week2/`](./week2/) | **Week 2 — FastAPI Summarization API & Evaluation** | FastAPI REST service (`/health`, `/summarize`, live Swagger `/docs`), English + Hindi extractive engine, 20-article evaluation (`10 EN + 10 HI`), latency evidence log, `aiml_tech_tests.json` analysis, metric CSV, charts, notebook, and PDF report (`Week2_Evaluation_Report.pdf`). | Complete |
+| [`week1/`](./week1/) | **Week 1 (Revised) — Leakage Audit, Dataset Prep & Baselines** | Justified pivot (`0` text columns in provided files), **leakage audit & ablation** (removed exact `16/16` ticket-join leakage), leak-free 50-fold CV + 70/30 baselines vs Dummy (`68%` → `77.2%` LR / `80.4%` DT), curated 20-article EN+HI corpus (`summarization_corpus_20.json`), **Lead-3 NLP baseline (`0.4085` ROUGE-1)**, notebook, charts, and 1-page PDF. | Revised |
+| [`week2/`](./week2/) | **Week 2 (Revised) — FastAPI Summarization API & Evaluation** | Upgrades Week 1's Lead-3 baseline into a **FastAPI REST service** (`TF-IDF + position + MMR`, `/health`, `/summarize`, live Swagger `/docs`), direct **Week 1 → Week 2 delta table** (`+0.0061` ROUGE-1, Hindi `8/10 → 10/10`), zero test-set tuning, latency evidence log, separate `aiml_tech_tests.json` analysis, and 2-page PDF. | Revised |
 
 ---
 
-## Acceptance Criteria Snapshot
+## Key Verified Results
 
-| Criterion | Target | Measured Result (Week 2) | Status |
-| :--- | :---: | :--- | :---: |
-| **API returns summaries under 2 seconds** | `< 2000 ms` | Mean `0.59 ms` · P95 `0.74 ms` · Max `1.06 ms` (in-process CPU) | PASS |
-| **ROUGE-1 ≥ 0.35 on 20 test articles** | `>= 0.3500` | Overall `0.4145` (EN: `0.4094`, HI: `0.4196`; `18/20` articles ≥ 0.35) | PASS |
-| **Swagger docs live** | `/docs` (HTTP `200`) | Registered OpenAPI routes: `/`, `/health`, `/summarize` | PASS |
-| **Code on GitHub** | Public/accessible repo | This repository (`week1/` and `week2/` separated cleanly) | PASS |
-
-## Quick Start (Week 2 API)
-
-```bash
-cd week2
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-Open **Swagger UI** at `http://127.0.0.1:8000/docs`.
+| Stage | Metric | Result | Notes |
+| :--- | :--- | :--- | :--- |
+| **Week 1 (Tabular Audit)** | Ticket-join leakage | **Detected & removed** | 16/16 ticketed users == 16/16 churned (`AUC = 1.000` rejected) |
+| **Week 1 (Leak-Free Tabular)** | 50-fold CV accuracy | **LR `77.2%` / DT `80.4%`** | vs Dummy floor `68.0%` (pre-event account features only) |
+| **Week 1 (Primary NLP)** | Lead-3 baseline | **ROUGE-1 `0.4085`** | `17/20` ≥ 0.35 (EN `9/10`, HI `8/10`) |
+| **Week 2 (FastAPI Upgrade)** | TF-IDF + MMR API | **ROUGE-1 `0.4145`** | `+0.0061` vs Week 1 (`18/20` ≥ 0.35, HI **`10/10`**) |
+| **Week 2 (SLA & Docs)** | Latency / Swagger | **`0.40 ms` mean / `0.66 ms` max** | << `2000 ms` SLA · `/docs` HTTP `200` |
