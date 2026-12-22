@@ -1,0 +1,168 @@
+{
+  "evaluated_at_utc": "2026-12-22T06:56:47.178006+00:00",
+  "endpoint_tested": "POST /summarize (FastAPI route + Pydantic validation)",
+  "health_check": {
+    "status": "ok",
+    "supported_languages": [
+      "en",
+      "hi"
+    ],
+    "latency_sla_ms": 2000
+  },
+  "swagger_docs_status": 200,
+  "openapi_paths": [
+    "/",
+    "/health",
+    "/summarize"
+  ],
+  "dataset_note": "test_articles_20.json contains 20 curated evaluation articles (10 English + 10 Hindi) with 3-sentence reference summaries authored for benchmark verification because the provided data pack contains no text summarization corpus.",
+  "acceptance_checks": {
+    "latency_under_2000ms": {
+      "criterion": "API returns summaries under 2 seconds",
+      "measured_mean_ms": 0.586,
+      "measured_p95_ms": 0.744,
+      "measured_max_ms": 1.063,
+      "passed": true
+    },
+    "rouge1_ge_035": {
+      "criterion": "ROUGE-1 >= 0.35 on 20 test articles",
+      "measured_mean_rouge1": 0.4145,
+      "en_mean_rouge1": 0.4094,
+      "hi_mean_rouge1": 0.4196,
+      "articles_ge_035": "18/20",
+      "passed": true
+    },
+    "summary_length_3_to_5": {
+      "criterion": "3-5 sentence summaries",
+      "all_articles_valid": true,
+      "passed": true
+    },
+    "swagger_docs_live": {
+      "criterion": "Swagger docs live (/docs)",
+      "http_status": 200,
+      "passed": true
+    }
+  },
+  "overall_stats": {
+    "count": 20,
+    "mean_rouge1_f1": 0.4145,
+    "mean_rouge2_f1": 0.1261,
+    "mean_rougeL_f1": 0.2827,
+    "min_rouge1_f1": 0.3364,
+    "max_rouge1_f1": 0.5113,
+    "mean_latency_ms": 0.586,
+    "p95_latency_ms": 0.744,
+    "max_latency_ms": 1.063,
+    "median_latency_ms": 0.544,
+    "all_under_2s": true,
+    "articles_meeting_rouge_035": 18,
+    "all_sentences_3_to_5": true
+  },
+  "english_stats": {
+    "count": 10,
+    "mean_rouge1_f1": 0.4094,
+    "mean_rouge2_f1": 0.1239,
+    "mean_rougeL_f1": 0.2951,
+    "min_rouge1_f1": 0.3364,
+    "max_rouge1_f1": 0.48,
+    "mean_latency_ms": 0.524,
+    "p95_latency_ms": 0.81,
+    "max_latency_ms": 1.063,
+    "median_latency_ms": 0.468,
+    "all_under_2s": true,
+    "articles_meeting_rouge_035": 8,
+    "all_sentences_3_to_5": true
+  },
+  "hindi_stats": {
+    "count": 10,
+    "mean_rouge1_f1": 0.4196,
+    "mean_rouge2_f1": 0.1284,
+    "mean_rougeL_f1": 0.2703,
+    "min_rouge1_f1": 0.3566,
+    "max_rouge1_f1": 0.5113,
+    "mean_latency_ms": 0.647,
+    "p95_latency_ms": 0.713,
+    "max_latency_ms": 0.727,
+    "median_latency_ms": 0.665,
+    "all_under_2s": true,
+    "articles_meeting_rouge_035": 10,
+    "all_sentences_3_to_5": true
+  },
+  "sample_logs": [
+    {
+      "article_id": "ART01",
+      "language": "en",
+      "topic": "Indian Regional Language AI",
+      "request": {
+        "text": "Bengaluru has rapidly emerged as India's leading hub for artificial intelligence and regional language technology. Several seed-funded startups in the city are building compact language models designed for Hindi, Tamil, Telugu, Kannada, and Marathi speakers. Unlike global English-first platforms, these companies focus on low-resource datasets, local idioms, and voice-friendly interfaces suited to smartphone users. Investors note that India has over 600 million internet users who prefer consuming digital content in regional languages rather than English. As enterprise adoption rises in media, banking, and public services, accurate and low-latency summarization APIs are becoming essential infrastructure. Analysts predict that startups offering multilingual APIs under two seconds of latency will capture significant market share across government portals and news aggregators. Engineers also emphasize lightweight deployment so regional tools can operate affordably on modest CPU hardware.",
+        "language": "en",
+        "num_sentences": 3
+      },
+      "response": {
+        "summary": "Bengaluru has rapidly emerged as India's leading hub for artificial intelligence and regional language technology. Several seed-funded startups in the city are building compact language models designed for Hindi, Tamil, Telugu, Kannada, and Marathi speakers. Analysts predict that startups offering multilingual APIs under two seconds of latency will capture significant market share across government portals and news aggregators.",
+        "language": "en",
+        "sentence_count": 3,
+        "input_sentence_count": 7,
+        "input_word_count": 132,
+        "summary_word_count": 58,
+        "compression_ratio": 0.439,
+        "latency_ms": 0.946,
+        "under_2_seconds": true,
+        "method": "extractive_tfidf_mmr_v1"
+      },
+      "e2e_http_latency_ms": 1.063,
+      "rouge": {
+        "rouge1_precision": 0.5,
+        "rouge1_recall": 0.4265,
+        "rouge1_f1": 0.4603,
+        "rouge2_f1": 0.2258,
+        "rougeL_f1": 0.3968
+      },
+      "reference_summary": "Bengaluru has become India's leading hub for regional language AI startups building compact models for languages such as Hindi, Tamil, Telugu, Kannada, and Marathi. These teams serve over 600 million internet users who prefer non-English content, driving strong demand for accurate and fast summarization APIs in media, banking, and public services. Experts say multilingual APIs delivering responses under two seconds on affordable CPU hardware will gain wide adoption."
+    },
+    {
+      "article_id": "ART11",
+      "language": "hi",
+      "topic": "भारतीय क्षेत्रीय भाषा एआई",
+      "request": {
+        "text": "बेंगलुरु भारत में कृत्रिम बुद्धिमत्ता और क्षेत्रीय भाषा तकनीक के प्रमुख केंद्र के रूप में उभरा है। शहर के कई नए स्टार्टअप हिंदी, तमिल, तेलुगु, कन्नड़ और मराठी जैसी भारतीय भाषाओं के लिए हल्के और तेज़ मॉडल तैयार कर रहे हैं। वैश्विक अंग्रेजी-केंद्रित प्रणालियों के विपरीत, ये कंपनियां स्थानीय शब्दावली, बोलचाल और मोबाइल उपयोगकर्ताओं की जरूरतों पर ध्यान देती हैं। भारत में 60 करोड़ से अधिक इंटरनेट उपयोगकर्ता अपनी मातृभाषा में डिजिटल सामग्री पढ़ना और सुनना पसंद करते हैं। मीडिया, बैंकिंग और सरकारी सेवाओं में सटीक तथा तेज़ टेक्स्ट सारांश एपीआई की मांग लगातार बढ़ रही है। विशेषज्ञों का मानना है कि दो सेकंड से कम समय में उत्तर देने वाले बहुभाषी एपीआई बाजार में बड़ी बढ़त हासिल करेंगे। इसके साथ ही डेवलपर ऐसे मॉडल बना रहे हैं जो कम खर्च वाले सीपीयू सर्वर पर भी आसानी से चल सकें।",
+        "language": "hi",
+        "num_sentences": 3
+      },
+      "response": {
+        "summary": "बेंगलुरु भारत में कृत्रिम बुद्धिमत्ता और क्षेत्रीय भाषा तकनीक के प्रमुख केंद्र के रूप में उभरा है। शहर के कई नए स्टार्टअप हिंदी, तमिल, तेलुगु, कन्नड़ और मराठी जैसी भारतीय भाषाओं के लिए हल्के और तेज़ मॉडल तैयार कर रहे हैं। इसके साथ ही डेवलपर ऐसे मॉडल बना रहे हैं जो कम खर्च वाले सीपीयू सर्वर पर भी आसानी से चल सकें।",
+        "language": "hi",
+        "sentence_count": 3,
+        "input_sentence_count": 7,
+        "input_word_count": 141,
+        "summary_word_count": 62,
+        "compression_ratio": 0.44,
+        "latency_ms": 0.645,
+        "under_2_seconds": true,
+        "method": "extractive_tfidf_mmr_v1"
+      },
+      "e2e_http_latency_ms": 0.662,
+      "rouge": {
+        "rouge1_precision": 0.3871,
+        "rouge1_recall": 0.3529,
+        "rouge1_f1": 0.3692,
+        "rouge2_f1": 0.0625,
+        "rougeL_f1": 0.2154
+      },
+      "reference_summary": "बेंगलुरु भारतीय क्षेत्रीय भाषाओं के लिए एआई मॉडल बनाने वाले स्टार्टअप्स का प्रमुख केंद्र बन गया है। भारत के 60 करोड़ से अधिक उपयोगकर्ता अपनी भाषा में सामग्री पसंद करते हैं, जिससे मीडिया, बैंकिंग और सरकारी सेवाओं में तेज़ सारांश एपीआई की मांग बढ़ी है। विशेषज्ञों के अनुसार दो सेकंड से कम समय में कम लागत वाले सर्वर पर काम करने वाले बहुभाषी एपीआई तेजी से अपनाए जाएंगे।"
+    }
+  ],
+  "aiml_tech_tests_summary": {
+    "rows": 20,
+    "passed": 14,
+    "failed": 6,
+    "pass_rate_pct": 70.0,
+    "track_counts": {
+      "ml_engineer": 8,
+      "data_analyst": 6,
+      "none (failed)": 6
+    },
+    "null_recommended_track": 6,
+    "relevance_note": "aiml_tech_tests.json contains 20 internal AI/ML candidate test scores (no articles or reference summaries). Documented here for completeness per the portal's 'Relevant data' field; kept separate from the ROUGE evaluation."
+  }
+}

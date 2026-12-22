@@ -1,0 +1,24 @@
+article_id,language,topic,http_status,input_words,summary_words,sentence_count,compression_ratio,api_internal_latency_ms,e2e_http_latency_ms,rouge1_f1,rouge2_f1,rougeL_f1,latency_pass_lt_2s,rouge1_pass_ge_035,sentence_len_3_to_5
+ART01,en,Indian Regional Language AI,200,132,58,3,0.439,0.946,1.063,0.4603,0.2258,0.3968,True,True,True
+ART02,en,UPI Digital Payments,200,141,66,3,0.468,0.478,0.501,0.4154,0.1875,0.3077,True,True,True
+ART03,en,ISRO Space Missions,200,133,64,3,0.481,0.479,0.495,0.48,0.1301,0.352,True,True,True
+ART04,en,Renewable Energy Transition,200,126,62,3,0.492,0.429,0.443,0.3761,0.0174,0.2735,True,True,True
+ART05,en,Healthcare Diagnostics AI,200,131,61,3,0.466,0.484,0.499,0.4202,0.1197,0.2857,True,True,True
+ART06,en,Modern Indian Railways,200,131,62,3,0.473,0.438,0.451,0.3478,0.1239,0.2783,True,False,True
+ART07,en,Monsoon & Precision Agriculture,200,125,53,3,0.424,0.436,0.45,0.3364,0.0571,0.2243,True,False,True
+ART08,en,Cybersecurity & Data Privacy,200,124,58,3,0.468,0.452,0.467,0.4545,0.1296,0.2909,True,True,True
+ART09,en,Open-Source AI Education,200,135,57,3,0.422,0.456,0.468,0.4299,0.1714,0.2804,True,True,True
+ART10,en,Urban Electric Mobility,200,126,55,3,0.437,0.396,0.408,0.3738,0.0762,0.2617,True,True,True
+ART11,hi,भारतीय क्षेत्रीय भाषा एआई,200,141,62,3,0.44,0.645,0.662,0.3692,0.0625,0.2154,True,True,True
+ART12,hi,यूपीआई डिजिटल भुगतान,200,151,68,3,0.45,0.661,0.679,0.3852,0.1504,0.2815,True,True,True
+ART13,hi,इसरो अंतरिक्ष मिशन,200,143,67,3,0.469,0.7,0.727,0.5113,0.1679,0.3459,True,True,True
+ART14,hi,नवीकरणीय ऊर्जा,200,149,67,3,0.45,0.602,0.621,0.4361,0.1679,0.3308,True,True,True
+ART15,hi,स्वास्थ्य सेवा में एआई,200,135,62,3,0.459,0.664,0.684,0.3566,0.1102,0.2791,True,True,True
+ART16,hi,भारतीय रेलवे का आधुनिकीकरण,200,140,65,3,0.464,0.631,0.649,0.4531,0.1587,0.2656,True,True,True
+ART17,hi,मानसून और स्मार्ट खेती,200,139,64,3,0.46,0.529,0.547,0.4426,0.1167,0.2787,True,True,True
+ART18,hi,साइबर सुरक्षा और डेटा गोपनीयता,200,133,61,3,0.459,0.651,0.669,0.4068,0.1552,0.2542,True,True,True
+ART19,hi,ओपन-सोर्स एआई शिक्षा,200,145,58,3,0.4,0.675,0.695,0.3826,0.1239,0.2609,True,True,True
+ART20,hi,शहरी इलेक्ट्रिक परिवहन,200,133,61,3,0.459,0.526,0.54,0.4522,0.0708,0.1913,True,True,True
+SUMMARY_ENGLISH,en,Mean / Aggregate,200,,,,,,0.524,0.4094,0.1239,0.2951,True,True,True
+SUMMARY_HINDI,hi,Mean / Aggregate,200,,,,,,0.647,0.4196,0.1284,0.2703,True,True,True
+SUMMARY_OVERALL,en+hi,Mean / Aggregate,200,,,,,,0.586,0.4145,0.1261,0.2827,True,True,True

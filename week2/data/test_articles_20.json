@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ART01",
+    "language": "en",
+    "topic": "Indian Regional Language AI",
+    "article": "Bengaluru has rapidly emerged as India's leading hub for artificial intelligence and regional language technology. Several seed-funded startups in the city are building compact language models designed for Hindi, Tamil, Telugu, Kannada, and Marathi speakers. Unlike global English-first platforms, these companies focus on low-resource datasets, local idioms, and voice-friendly interfaces suited to smartphone users. Investors note that India has over 600 million internet users who prefer consuming digital content in regional languages rather than English. As enterprise adoption rises in media, banking, and public services, accurate and low-latency summarization APIs are becoming essential infrastructure. Analysts predict that startups offering multilingual APIs under two seconds of latency will capture significant market share across government portals and news aggregators. Engineers also emphasize lightweight deployment so regional tools can operate affordably on modest CPU hardware.",
+    "reference_summary": "Bengaluru has become India's leading hub for regional language AI startups building compact models for languages such as Hindi, Tamil, Telugu, Kannada, and Marathi. These teams serve over 600 million internet users who prefer non-English content, driving strong demand for accurate and fast summarization APIs in media, banking, and public services. Experts say multilingual APIs delivering responses under two seconds on affordable CPU hardware will gain wide adoption."
+  },
+  {
+    "id": "ART02",
+    "language": "en",
+    "topic": "UPI Digital Payments",
+    "article": "India's Unified Payments Interface has transformed everyday commerce by enabling instant bank-to-bank transfers through mobile phones at zero merchant fee. Since its launch, UPI has grown from a small pilot program to processing billions of transactions each month across urban metros and rural towns alike. Small street vendors, grocery stores, and online marketplaces now rely on QR codes to settle payments securely in seconds. The Reserve Bank of India has also expanded UPI access to international travelers and linked it with credit lines to broaden financial inclusion. Economists credit the platform's open architecture for sparking fierce innovation among fintech startups and traditional banks. At the same time, cybersecurity teams are continuously upgrading fraud detection algorithms to handle rising transaction volumes. Policymakers now view UPI as a blueprint for digital public infrastructure that partner nations across Asia and Africa want to adopt.",
+    "reference_summary": "India's Unified Payments Interface has revolutionized commerce by enabling instant mobile bank transfers across urban and rural India at massive monthly scale. Street vendors and online merchants rely on QR codes while the RBI expands UPI to international travelers and credit lines. Its open design has fueled fintech innovation and become a model for digital public infrastructure, even as security teams strengthen fraud detection."
+  },
+  {
+    "id": "ART03",
+    "language": "en",
+    "topic": "ISRO Space Missions",
+    "article": "The Indian Space Research Organisation continues to earn global recognition for delivering complex space missions on remarkably modest budgets. Following the historic landing of Chandrayaan-3 near the lunar south pole, engineers have shifted their attention toward solar observation and human spaceflight preparations under the Gaganyaan program. Private Indian space startups are also collaborating closely with ISRO to manufacture lightweight launch vehicles and Earth-observation satellites. Scientists point out that satellite imagery from Indian missions plays a vital role in weather forecasting, cyclone tracking, crop yield estimation, and disaster response. International space agencies increasingly partner with Bengaluru-based teams for cost-effective rideshare launches. Upcoming planetary missions aim to deepen understanding of Venus's atmosphere and prepare for sample-return technologies. With sustained public and private investment, India's space economy is projected to expand sharply over the coming decade.",
+    "reference_summary": "ISRO has gained global acclaim for cost-effective space missions, advancing from the Chandrayaan-3 lunar landing to solar research and the Gaganyaan human spaceflight program. Indian private space startups are partnering with ISRO on launch vehicles and satellites that support weather forecasting, agriculture, and disaster management. With international rideshare partnerships and upcoming planetary missions, India's space economy is set for rapid growth."
+  },
+  {
+    "id": "ART04",
+    "language": "en",
+    "topic": "Renewable Energy Transition",
+    "article": "India is accelerating its shift toward renewable energy by expanding utility-scale solar parks and offshore wind corridors across Gujarat, Rajasthan, and Tamil Nadu. Government incentives have encouraged domestic manufacturers to produce solar modules and lithium-ion battery packs locally to reduce import dependence. Energy planners stress that grid-scale storage is critical to balancing daytime solar peaks with evening electricity demand in fast-growing cities. Meanwhile, rooftop solar subsidies are helping households and small factories lower monthly power bills while cutting carbon emissions. Distribution utilities are adopting smart meters and machine learning forecasts to predict load swings more accurately. Climate researchers note that meeting ambitious clean energy targets will require sustained upgrades to interstate transmission lines. Overall, affordable renewables are steadily reshaping India's power sector and supporting industrial decarbonization.",
+    "reference_summary": "India is rapidly expanding solar and wind capacity across key states while boosting domestic manufacturing of solar panels and battery storage. Pairing renewables with grid storage, smart meters, and upgraded transmission lines is essential to meet evening demand reliably. Rooftop solar incentives are also helping households and small businesses reduce electricity costs and carbon emissions."
+  },
+  {
+    "id": "ART05",
+    "language": "en",
+    "topic": "Healthcare Diagnostics AI",
+    "article": "Hospitals across India are cautiously piloting artificial intelligence tools to speed up diagnostic imaging and triage in overcrowded outpatient clinics. Screening systems trained to flag diabetic retinopathy, tuberculosis, and early breast cancer are helping radiologists prioritize urgent cases faster. Medical experts stress that AI systems should assist physicians rather than replace clinical judgment, especially when models encounter diverse regional patient populations. Startups working in rural clinics are optimizing models to run offline on tablets so health workers can screen patients without steady broadband access. Regulators are simultaneously drafting clear validation standards covering patient privacy, explainability, and algorithmic bias. Early pilot studies report meaningful reductions in turnaround times for routine chest X-rays and eye scans. Long-term adoption will depend on transparent clinical trials and strong trust between doctors, patients, and software vendors.",
+    "reference_summary": "Indian hospitals are piloting AI diagnostic tools for conditions like tuberculosis and diabetic retinopathy to speed up screening and help doctors prioritize urgent cases. Developers are building offline tablet-based systems for rural clinics with limited connectivity while regulators define privacy and bias standards. Experts emphasize that AI should support clinicians and achieve broad trust through transparent clinical validation."
+  },
+  {
+    "id": "ART06",
+    "language": "en",
+    "topic": "Modern Indian Railways",
+    "article": "Indian Railways is undergoing one of its largest modernization drives, upgrading signaling networks, tracks, and passenger coaches across major corridors. High-speed semi-bullet train services such as Vande Bharat have reduced travel times between key business hubs while offering improved comfort and onboard diagnostics. On the safety front, engineers are rolling out the indigenous Kavach automatic train protection system to prevent collisions and signal violations. Dedicated freight corridors are separating heavy cargo trains from passenger lines, easing congestion and improving delivery reliability for manufacturers. Station redevelopment projects are introducing accessible platforms, solar roofing, and real-time digital passenger displays. Analysts observe that faster and greener rail transport can significantly cut road congestion and carbon intensity per passenger kilometer. Timely execution across high-traffic junctions remains the primary operational challenge over the next five years.",
+    "reference_summary": "Indian Railways is modernizing tracks, signaling, and passenger services with Vande Bharat trains and redesigned solar-powered stations. The indigenous Kavach safety system and dedicated freight corridors aim to reduce collisions, ease congestion, and improve cargo reliability. Analysts say stronger rail capacity offers cleaner, faster mobility, though executing upgrades across busy junctions remains challenging."
+  },
+  {
+    "id": "ART07",
+    "language": "en",
+    "topic": "Monsoon & Precision Agriculture",
+    "article": "Changing monsoon patterns have pushed Indian agricultural researchers and agritech startups to embrace data-driven farming practices. By combining satellite moisture maps, local weather stations, and soil sensors, mobile advisories now guide farmers on optimal sowing windows and irrigation schedules. Precision irrigation reduces groundwater depletion while protecting crop yields during unexpected dry spells. Farmer producer organizations are also adopting digital grading tools to fetch fairer market prices instead of relying solely on intermediaries. State extension officers note that voice-based advisories in local dialects have achieved much higher adoption among smallholders than text-heavy apps. Crop insurance providers increasingly use remote sensing imagery to verify flood and drought damage quickly and settle claims transparently. Together, climate-smart advisories and digital marketplaces are helping farmers build resilience against weather volatility.",
+    "reference_summary": "Erratic monsoons are driving Indian farmers and agritech startups toward satellite-guided advisories, soil sensors, and precision irrigation to protect yields and conserve water. Voice-based alerts in regional dialects have improved adoption among smallholder farmers compared with text apps. Digital grading and remote sensing for crop insurance are further boosting farmer income and climate resilience."
+  },
+  {
+    "id": "ART08",
+    "language": "en",
+    "topic": "Cybersecurity & Data Privacy",
+    "article": "As millions of Indian businesses migrate operations to the cloud, enterprise demand for cybersecurity talent and automated threat monitoring has surged. Financial institutions, healthcare providers, and e-commerce platforms face increasingly sophisticated phishing attacks and ransomware campaigns. Under India's Digital Personal Data Protection framework, organizations must obtain clear consent, minimize unnecessary data collection, and notify users promptly about breaches. Security architects recommend combining multi-factor authentication, zero-trust network controls, and regular employee phishing drills. Small and medium enterprises often lack dedicated security teams, prompting rapid growth in managed detection services. Automated log summarization tools are also helping analysts triage thousands of daily security alerts before critical incidents escalate. Industry leaders warn that proactive cyber hygiene is now a board-level requirement rather than merely an IT concern.",
+    "reference_summary": "Rapid cloud adoption has heightened cybersecurity risks for Indian firms, driving stronger demand for threat monitoring and security talent. Under India's data protection framework, businesses must enforce clear consent, data minimization, and timely breach reporting. Experts advise zero-trust controls, multi-factor authentication, and automated alert triage to protect both enterprises and small businesses."
+  },
+  {
+    "id": "ART09",
+    "language": "en",
+    "topic": "Open-Source AI Education",
+    "article": "Engineering colleges and online learning platforms across India are updating computer science curricula to emphasize hands-on machine learning and open-source tools. Instead of teaching only textbook theory, instructors increasingly assign real projects involving data cleaning, REST API deployment, and model evaluation metrics. Cloud notebook platforms with free compute tiers have leveled the playing field for students who lack expensive personal GPUs. Open-source libraries allow learners to inspect source code, reproduce benchmarks, and publish portfolios directly on GitHub for recruiters to review. Mentors highlight that understanding limitations such as dataset bias, overfitting, and inference latency separates job-ready engineers from casual tutorial followers. Hackathons focused on local civic challenges are also encouraging teams to build practical solutions for education and urban transit. Educators expect project-based learning to remain central to preparing India's next wave of AI engineers.",
+    "reference_summary": "Indian colleges and learning platforms are shifting toward project-based AI education using open-source tools, cloud notebooks, and GitHub portfolios. Students practice end-to-end skills including data cleaning, REST API deployment, and evaluation instead of relying only on theory. Mentors emphasize mastering practical trade-offs like bias, overfitting, and latency to become industry-ready."
+  },
+  {
+    "id": "ART10",
+    "language": "en",
+    "topic": "Urban Electric Mobility",
+    "article": "Electric two-wheelers and three-wheelers are leading India's urban mobility transition, especially for daily commuting and last-mile delivery fleets. Falling battery prices and lower per-kilometer running costs have made electric scooters attractive to both gig workers and middle-class families. City governments are simultaneously expanding electric bus fleets to cut tailpipe pollution along congested arterial roads. However, reliable public charging infrastructure in apartment complexes and commercial hubs remains a key bottleneck for wider four-wheeler adoption. Battery-swapping networks are gaining traction among delivery riders who cannot afford long charging stops during peak hours. Urban planners recommend pairing clean transit investments with better sidewalks and metro feeder connectivity to reduce private vehicle congestion. Analysts foresee steady growth in electric mobility as financing options improve and charging standards become more interoperable.",
+    "reference_summary": "Electric two-wheelers, three-wheelers, and city buses are driving India's shift to cleaner urban transport thanks to falling battery costs and lower operating expenses. Public charging gaps in residential areas still slow four-wheeler adoption, encouraging battery-swapping networks for delivery fleets. Planners call for pairing electric transit with improved metro connectivity and standardized charging."
+  },
+  {
+    "id": "ART11",
+    "language": "hi",
+    "topic": "भारतीय क्षेत्रीय भाषा एआई",
+    "article": "बेंगलुरु भारत में कृत्रिम बुद्धिमत्ता और क्षेत्रीय भाषा तकनीक के प्रमुख केंद्र के रूप में उभरा है। शहर के कई नए स्टार्टअप हिंदी, तमिल, तेलुगु, कन्नड़ और मराठी जैसी भारतीय भाषाओं के लिए हल्के और तेज़ मॉडल तैयार कर रहे हैं। वैश्विक अंग्रेजी-केंद्रित प्रणालियों के विपरीत, ये कंपनियां स्थानीय शब्दावली, बोलचाल और मोबाइल उपयोगकर्ताओं की जरूरतों पर ध्यान देती हैं। भारत में 60 करोड़ से अधिक इंटरनेट उपयोगकर्ता अपनी मातृभाषा में डिजिटल सामग्री पढ़ना और सुनना पसंद करते हैं। मीडिया, बैंकिंग और सरकारी सेवाओं में सटीक तथा तेज़ टेक्स्ट सारांश एपीआई की मांग लगातार बढ़ रही है। विशेषज्ञों का मानना है कि दो सेकंड से कम समय में उत्तर देने वाले बहुभाषी एपीआई बाजार में बड़ी बढ़त हासिल करेंगे। इसके साथ ही डेवलपर ऐसे मॉडल बना रहे हैं जो कम खर्च वाले सीपीयू सर्वर पर भी आसानी से चल सकें।",
+    "reference_summary": "बेंगलुरु भारतीय क्षेत्रीय भाषाओं के लिए एआई मॉडल बनाने वाले स्टार्टअप्स का प्रमुख केंद्र बन गया है। भारत के 60 करोड़ से अधिक उपयोगकर्ता अपनी भाषा में सामग्री पसंद करते हैं, जिससे मीडिया, बैंकिंग और सरकारी सेवाओं में तेज़ सारांश एपीआई की मांग बढ़ी है। विशेषज्ञों के अनुसार दो सेकंड से कम समय में कम लागत वाले सर्वर पर काम करने वाले बहुभाषी एपीआई तेजी से अपनाए जाएंगे।"
+  },
+  {
+    "id": "ART12",
+    "language": "hi",
+    "topic": "यूपीआई डिजिटल भुगतान",
+    "article": "भारत के यूनिफाइड पेमेंट्स इंटरफेस यानी यूपीआई ने बिना अतिरिक्त शुल्क के तुरंत बैंक से बैंक भुगतान संभव बनाकर रोजमर्रा के लेनदेन को बदल दिया है। शुरुआत के बाद से यूपीआई छोटे परीक्षण से निकलकर हर महीने अरबों लेनदेन संभालने वाला विशाल नेटवर्क बन गया है। आज शहरों से लेकर ग्रामीण बाजारों तक छोटे दुकानदार और रेहड़ी-पटरी वाले क्यूआर कोड के जरिए सुरक्षित भुगतान स्वीकार करते हैं। भारतीय रिजर्व बैंक ने यूपीआई को अंतरराष्ट्रीय यात्रियों और क्रेडिट लाइन से जोड़कर वित्तीय समावेशन को और मजबूत किया है। अर्थशास्त्रियों का कहना है कि इसके खुले मंच ने फिनटेक स्टार्टअप और बैंकों के बीच स्वस्थ प्रतिस्पर्धा व नवाचार को बढ़ावा दिया है। बढ़ते लेनदेन के साथ साइबर सुरक्षा टीमें ऑनलाइन धोखाधड़ी रोकने के लिए लगातार नए एल्गोरिदम विकसित कर रही हैं। कई एशियाई और अफ्रीकी देश अब यूपीआई को डिजिटल सार्वजनिक ढांचे के एक सफल मॉडल के रूप में देख रहे हैं।",
+    "reference_summary": "यूपीआई ने बिना शुल्क के तुरंत मोबाइल भुगतान उपलब्ध कराकर भारत के डिजिटल लेनदेन को क्रांतिकारी रूप से बदल दिया है। ग्रामीण और शहरी दुकानदारों द्वारा क्यूआर कोड के व्यापक उपयोग के साथ आरबीआई ने इसे अंतरराष्ट्रीय यात्रियों और क्रेडिट सुविधा से जोड़ा है। सुरक्षा टीमें धोखाधड़ी रोकथाम मजबूत कर रही हैं और कई देश यूपीआई को डिजिटल ढांचे के आदर्श के रूप में देख रहे हैं।"
+  },
+  {
+    "id": "ART13",
+    "language": "hi",
+    "topic": "इसरो अंतरिक्ष मिशन",
+    "article": "भारतीय अंतरिक्ष अनुसंधान संगठन इसरो कम बजट में जटिल अंतरिक्ष मिशन सफलतापूर्वक पूरे करने के लिए विश्वभर में सराहा जाता है। चंद्रयान-3 की ऐतिहासिक चंद्र दक्षिणी ध्रुव लैंडिंग के बाद अब वैज्ञानिक सूर्य अध्ययन और गगनयान मानव अंतरिक्ष मिशन पर काम कर रहे हैं। भारत के निजी अंतरिक्ष स्टार्टअप भी हल्के प्रक्षेपण यान और पृथ्वी अवलोकन उपग्रह बनाने में इसरो के साथ साझेदारी कर रहे हैं। उपग्रह से प्राप्त आंकड़े मौसम पूर्वानुमान, चक्रवात की चेतावनी, फसल अनुमान और आपदा प्रबंधन में अत्यंत उपयोगी साबित होते हैं। कई अंतरराष्ट्रीय अंतरिक्ष एजेंसियां किफायती उपग्रह प्रक्षेपण के लिए बेंगलुरु स्थित टीमों के साथ सहयोग बढ़ा रही हैं। आने वाले ग्रह मिशनों का लक्ष्य शुक्र ग्रह के वातावरण का अध्ययन और नई तकनीक का परीक्षण करना है। सरकारी और निजी निवेश के चलते अगले दशक में भारत की अंतरिक्ष अर्थव्यवस्था तेजी से बढ़ने की उम्मीद है।",
+    "reference_summary": "इसरो कम लागत में सफल अंतरिक्ष मिशनों के लिए प्रसिद्ध है और चंद्रयान-3 के बाद अब गगनयान तथा सौर अध्ययन पर काम कर रहा है। निजी स्टार्टअप इसरो के साथ मिलकर उपग्रह और प्रक्षेपण यान विकसित कर रहे हैं, जो मौसम, कृषि और आपदा प्रबंधन में मदद करते हैं। अंतरराष्ट्रीय साझेदारियों और नए निवेश से भारत की अंतरिक्ष अर्थव्यवस्था तेजी से आगे बढ़ रही है।"
+  },
+  {
+    "id": "ART14",
+    "language": "hi",
+    "topic": "नवीकरणीय ऊर्जा",
+    "article": "भारत गुजरात, राजस्थान और तमिलनाडु जैसे राज्यों में बड़े सौर पार्क और पवन ऊर्जा परियोजनाओं का विस्तार करके स्वच्छ ऊर्जा की ओर तेजी से बढ़ रहा है। सरकारी प्रोत्साहनों से घरेलू कंपनियों को सौर पैनल और बैटरी निर्माण बढ़ाने में मदद मिली है, जिससे आयात पर निर्भरता घट रही है। ऊर्जा विशेषज्ञों का कहना है कि दिन की सौर ऊर्जा को शाम की मांग के लिए सुरक्षित रखने हेतु ग्रिड बैटरी स्टोरेज अत्यंत आवश्यक है। रूफटॉप सोलर योजनाओं की सहायता से घर और छोटे उद्योग अपना बिजली खर्च घटा रहे हैं और कार्बन उत्सर्जन कम कर रहे हैं। बिजली वितरण कंपनियां स्मार्ट मीटर और डेटा मॉडल का उपयोग करके खपत का बेहतर अनुमान लगा रही हैं। जलवायु शोधकर्ताओं के अनुसार स्वच्छ ऊर्जा लक्ष्यों को पाने के लिए अंतरराज्यीय ट्रांसमिशन लाइनों का आधुनिकीकरण जरूरी है। सस्ती नवीकरणीय ऊर्जा धीरे-धीरे भारत के बिजली क्षेत्र को अधिक टिकाऊ बना रही है।",
+    "reference_summary": "भारत कई राज्यों में सौर और पवन ऊर्जा क्षमता बढ़ा रहा है तथा घरेलू स्तर पर सोलर पैनल और बैटरी निर्माण को प्रोत्साहन दे रहा है। दिन की ऊर्जा को शाम की मांग के लिए सहेजने हेतु स्टोरेज, स्मार्ट मीटर और मजबूत ट्रांसमिशन लाइनों की आवश्यकता है। रूफटॉप सोलर योजनाओं से परिवारों और छोटे उद्योगों का बिजली बिल और कार्बन उत्सर्जन दोनों कम हो रहे हैं।"
+  },
+  {
+    "id": "ART15",
+    "language": "hi",
+    "topic": "स्वास्थ्य सेवा में एआई",
+    "article": "भारत के कई अस्पताल भीड़भाड़ वाले ओपीडी विभागों में जांच की गति बढ़ाने के लिए कृत्रिम बुद्धिमत्ता आधारित उपकरणों का परीक्षण कर रहे हैं। टीबी, डायबिटिक रेटिनोपैथी और शुरुआती कैंसर की पहचान करने वाले सिस्टम डॉक्टरों को गंभीर मामलों को प्राथमिकता देने में मदद करते हैं। चिकित्सा विशेषज्ञ स्पष्ट करते हैं कि एआई उपकरण डॉक्टरों का विकल्प नहीं बल्कि सहायक होने चाहिए। ग्रामीण क्लीनिकों के लिए स्टार्टअप ऐसे ऑफलाइन मॉडल बना रहे हैं जो बिना तेज इंटरनेट के टैबलेट पर भी चल सकें। नियामक संस्थाएं मरीजों की गोपनीयता, पारदर्शिता और एल्गोरिदम निष्पक्षता के लिए नए मानक तैयार कर रही हैं। प्रारंभिक परीक्षणों में एक्स-रे और आंखों की जांच रिपोर्ट आने के समय में स्पष्ट कमी देखी गई है। विशेषज्ञों के अनुसार व्यापक स्वीकार्यता के लिए विश्वसनीय नैदानिक परीक्षण और चिकित्सकों का भरोसा जरूरी है।",
+    "reference_summary": "भारतीय अस्पताल टीबी और आंखों की बीमारियों जैसी जांच तेज करने के लिए एआई उपकरणों का उपयोग कर रहे हैं ताकि गंभीर मामलों को प्राथमिकता दी जा सके। ग्रामीण क्षेत्रों के लिए ऑफलाइन टैबलेट मॉडल विकसित किए जा रहे हैं जबकि गोपनीयता और निष्पक्षता मानकों पर भी काम जारी है। विशेषज्ञ मानते हैं कि एआई डॉक्टरों का सहायक बनकर पारदर्शी परीक्षणों से ही भरोसा जीत सकता है।"
+  },
+  {
+    "id": "ART16",
+    "language": "hi",
+    "topic": "भारतीय रेलवे का आधुनिकीकरण",
+    "article": "भारतीय रेलवे प्रमुख मार्गों पर पटरियों, सिग्नल प्रणाली और यात्री कोचों का बड़े पैमाने पर आधुनिकीकरण कर रहा है। वंदे भारत जैसी सेमी-हाई स्पीड ट्रेनों ने बड़े व्यापारिक शहरों के बीच यात्रा का समय कम किया है और सुविधाएं बेहतर की हैं। सुरक्षा बढ़ाने के लिए स्वदेशी कवच स्वचालित ट्रेन सुरक्षा प्रणाली लगाई जा रही है जो दुर्घटनाओं को रोकने में मदद करती है। समर्पित फ्रेट कॉरिडोर मालगाड़ियों को यात्री ट्रेनों से अलग करते हैं, जिससे समय की पाबंदी और माल ढुलाई की गति बढ़ी है। स्टेशन पुनर्विकास परियोजनाओं के तहत सौर छतें, बेहतर प्लेटफॉर्म और डिजिटल सूचना बोर्ड लगाए जा रहे हैं। विश्लेषकों का मानना है कि तेज और स्वच्छ रेल यात्रा सड़क यातायात दबाव तथा प्रदूषण दोनों को कम करती है। व्यस्त जंक्शनों पर कार्यों को समय पर पूरा करना अगले पांच वर्षों की प्रमुख चुनौती है।",
+    "reference_summary": "भारतीय रेलवे वंदे भारत ट्रेनों, आधुनिक पटरियों और सौर ऊर्जा युक्त स्टेशनों के जरिए तेजी से आधुनिक बन रहा है। स्वदेशी कवच प्रणाली सुरक्षा बढ़ाती है और समर्पित फ्रेट कॉरिडोर माल ढुलाई को यात्री यातायात से अलग कर समयबद्धता सुधारते हैं। विशेषज्ञों के अनुसार स्वच्छ रेल नेटवर्क प्रदूषण घटाता है, हालांकि व्यस्त मार्गों पर समय पर कार्य पूरा करना चुनौती बना हुआ है।"
+  },
+  {
+    "id": "ART17",
+    "language": "hi",
+    "topic": "मानसून और स्मार्ट खेती",
+    "article": "बदलते मानसून पैटर्न ने भारतीय कृषि वैज्ञानिकों और एग्रीटेक स्टार्टअप्स को डेटा आधारित खेती अपनाने के लिए प्रेरित किया है। उपग्रह चित्रों, मौसम केंद्रों और मिट्टी सेंसर की मदद से मोबाइल ऐप किसानों को बुवाई और सिंचाई का सही समय बताते हैं। सटीक सिंचाई तकनीक से भूजल की बचत होती है और सूखे के दौरान फसल उत्पादन सुरक्षित रहता है। किसान उत्पादक संगठन डिजिटल ग्रेडिंग उपकरणों का उपयोग करके फसलों का बेहतर बाजार मूल्य प्राप्त कर रहे हैं। कृषि अधिकारियों का अनुभव है कि स्थानीय भाषाओं में आवाज आधारित सलाह छोटे किसानों के बीच लिखित ऐप से अधिक लोकप्रिय है। फसल बीमा कंपनियां भी बाढ़ और सूखे से हुए नुकसान की तेजी से जांच करने के लिए रिमोट सेंसिंग का सहारा ले रही हैं। ये डिजिटल पहलें किसानों को मौसम के जोखिम से लड़ने में सशक्त बना रही हैं।",
+    "reference_summary": "अनिश्चित मानसून के कारण भारतीय किसान उपग्रह जानकारी, मिट्टी सेंसर और सटीक सिंचाई से जल बचत और बेहतर उपज की ओर बढ़ रहे हैं। स्थानीय भाषा में आवाज आधारित सलाह छोटे किसानों को अधिक पसंद आ रही है। डिजिटल ग्रेडिंग और रिमोट सेंसिंग आधारित फसल बीमा से किसानों की आय और जोखिम सहने की क्षमता बढ़ रही है।"
+  },
+  {
+    "id": "ART18",
+    "language": "hi",
+    "topic": "साइबर सुरक्षा और डेटा गोपनीयता",
+    "article": "जैसे-जैसे भारतीय कंपनियां अपने कार्य क्लाउड पर स्थानांतरित कर रही हैं, साइबर सुरक्षा विशेषज्ञों और स्वचालित निगरानी उपकरणों की मांग बढ़ रही है। बैंकिंग, स्वास्थ्य और ई-कॉमर्स संस्थानों को लगातार फिशिंग और रैनसमवेयर हमलों का सामना करना पड़ता है। भारत के डिजिटल व्यक्तिगत डेटा संरक्षण कानून के अनुसार कंपनियों को स्पष्ट सहमति लेनी होगी और डेटा सुरक्षा सुनिश्चित करनी होगी। सुरक्षा विशेषज्ञ मल्टी-फैक्टर प्रमाणीकरण, जीरो-ट्रस्ट नियंत्रण और कर्मचारियों के नियमित प्रशिक्षण की सलाह देते हैं। छोटे उद्योगों में समर्पित सुरक्षा टीम नहीं होती, इसलिए प्रबंधित सुरक्षा सेवाओं की लोकप्रियता बढ़ रही है। स्वचालित लॉग सारांश उपकरण विश्लेषकों को रोजाना के हजारों अलर्ट में से गंभीर खतरों को तुरंत पहचानने में मदद करते हैं। अब साइबर सुरक्षा केवल आईटी विभाग नहीं बल्कि पूरे व्यवसाय की प्रमुख जिम्मेदारी बन चुकी है।",
+    "reference_summary": "क्लाउड के बढ़ते उपयोग से भारतीय कंपनियों के सामने साइबर खतरे बढ़े हैं और डेटा संरक्षण कानून के तहत स्पष्ट सहमति व सुरक्षा अनिवार्य हो गई है। विशेषज्ञ मल्टी-फैक्टर प्रमाणीकरण, जीरो-ट्रस्ट नियंत्रण और स्वचालित अलर्ट सारांश की सलाह देते हैं। छोटे व्यवसायों सहित सभी संगठनों के लिए साइबर सुरक्षा अब शीर्ष प्राथमिकता बन चुकी है।"
+  },
+  {
+    "id": "ART19",
+    "language": "hi",
+    "topic": "ओपन-सोर्स एआई शिक्षा",
+    "article": "भारत के इंजीनियरिंग कॉलेज और ऑनलाइन शिक्षा मंच अब केवल सिद्धांत पढ़ाने के बजाय व्यावहारिक मशीन लर्निंग प्रोजेक्ट पर जोर दे रहे हैं। पाठ्यक्रम में डेटा सफाई, रेस्ट एपीआई निर्माण और मॉडल मूल्यांकन जैसे वास्तविक उद्योग कौशल शामिल किए जा रहे हैं। मुफ्त क्लाउड नोटबुक सेवाओं ने उन छात्रों को भी प्रयोग का अवसर दिया है जिनके पास महंगा कंप्यूटर या जीपीयू नहीं है। ओपन-सोर्स लाइब्रेरी की मदद से विद्यार्थी कोड को समझ सकते हैं और अपना काम गिटहब पर पोर्टफोलियो के रूप में साझा कर सकते हैं। मेंटरों का कहना है कि डेटा पक्षपात, ओवरफिटिंग और रिस्पॉन्स समय जैसी सीमाओं को समझना अच्छे इंजीनियर की पहचान है। स्थानीय समस्याओं पर आधारित हैकथॉन छात्रों को शिक्षा और यातायात के लिए उपयोगी समाधान बनाने को प्रेरित कर रहे हैं। प्रोजेक्ट आधारित शिक्षा भारत के अगले दौर के एआई इंजीनियर तैयार करने में अहम भूमिका निभाएगी।",
+    "reference_summary": "भारतीय कॉलेज और ऑनलाइन मंच व्यावहारिक प्रोजेक्ट, डेटा सफाई, रेस्ट एपीआई और ओपन-सोर्स टूल्स के जरिए एआई शिक्षा को आधुनिक बना रहे हैं। मुफ्त क्लाउड नोटबुक और गिटहब पोर्टफोलियो से सभी छात्रों को समान अवसर मिल रहे हैं। विशेषज्ञों के अनुसार पक्षपात, ओवरफिटिंग और लेटेंसी जैसी वास्तविक चुनौतियों की समझ उद्योग के लिए सबसे आवश्यक है।"
+  },
+  {
+    "id": "ART20",
+    "language": "hi",
+    "topic": "शहरी इलेक्ट्रिक परिवहन",
+    "article": "भारत के शहरों में दैनिक आवागमन और डिलीवरी सेवाओं के लिए इलेक्ट्रिक दोपहिया और तिपहिया वाहन तेजी से लोकप्रिय हो रहे हैं। बैटरी की घटती कीमतों और कम संचालन खर्च ने इलेक्ट्रिक स्कूटर को आम परिवारों और डिलीवरी कर्मियों के लिए किफायती बना दिया है। कई नगर निगम प्रदूषण घटाने के लिए प्रमुख मार्गों पर इलेक्ट्रिक बसों की संख्या बढ़ा रहे हैं। हालांकि आवासीय परिसरों और बाजारों में सार्वजनिक चार्जिंग स्टेशनों की कमी इलेक्ट्रिक कारों की गति धीमी कर रही है। लंबे चार्जिंग समय से बचने के लिए डिलीवरी राइडर्स के बीच बैटरी स्वैपिंग नेटवर्क तेजी से बढ़ रहे हैं। शहरी योजनाकार स्वच्छ परिवहन को बेहतर फुटपाथ और मेट्रो फीडर सेवाओं से जोड़ने की सलाह देते हैं। आसान ऋण और साझा चार्जिंग मानकों के साथ इलेक्ट्रिक मोबिलिटी में निरंतर वृद्धि की संभावना है।",
+    "reference_summary": "कम लागत और घटती बैटरी कीमतों के चलते इलेक्ट्रिक दोपहिया, तिपहिया और बसें भारतीय शहरों में स्वच्छ परिवहन को बढ़ावा दे रही हैं। सार्वजनिक चार्जिंग की कमी के कारण डिलीवरी सेवाओं में बैटरी स्वैपिंग लोकप्रिय हो रही है। योजनाकार इलेक्ट्रिक वाहनों को मेट्रो कनेक्टिविटी और मानक चार्जिंग ढांचे से जोड़ने पर जोर देते हैं।"
+  }
+]

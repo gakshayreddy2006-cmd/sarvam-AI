@@ -1,0 +1,7 @@
+metric,mean,std,min,median,max
+python_score,76.05,14.47,48,79.0,95
+sql_score,76.1,12.16,52,79.5,92
+ml_fundamentals,72.15,14.36,45,74.5,92
+data_wrangling,77.3,14.72,50,79.0,96
+model_evaluation,68.8,14.85,42,71.0,90
+overall_percentile,72.35,19.56,35,78.5,95
