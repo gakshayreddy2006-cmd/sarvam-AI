@@ -1,5 +1,5 @@
 {
-  "evaluated_at_utc": "2026-12-22T06:56:47.178006+00:00",
+  "evaluated_at_utc": "2026-12-22T07:21:56.494455+00:00",
   "endpoint_tested": "POST /summarize (FastAPI route + Pydantic validation)",
   "health_check": {
     "status": "ok",
@@ -19,9 +19,9 @@
   "acceptance_checks": {
     "latency_under_2000ms": {
       "criterion": "API returns summaries under 2 seconds",
-      "measured_mean_ms": 0.586,
-      "measured_p95_ms": 0.744,
-      "measured_max_ms": 1.063,
+      "measured_mean_ms": 0.396,
+      "measured_p95_ms": 0.502,
+      "measured_max_ms": 0.655,
       "passed": true
     },
     "rouge1_ge_035": {
@@ -50,10 +50,10 @@
     "mean_rougeL_f1": 0.2827,
     "min_rouge1_f1": 0.3364,
     "max_rouge1_f1": 0.5113,
-    "mean_latency_ms": 0.586,
-    "p95_latency_ms": 0.744,
-    "max_latency_ms": 1.063,
-    "median_latency_ms": 0.544,
+    "mean_latency_ms": 0.396,
+    "p95_latency_ms": 0.502,
+    "max_latency_ms": 0.655,
+    "median_latency_ms": 0.395,
     "all_under_2s": true,
     "articles_meeting_rouge_035": 18,
     "all_sentences_3_to_5": true
@@ -65,10 +65,10 @@
     "mean_rougeL_f1": 0.2951,
     "min_rouge1_f1": 0.3364,
     "max_rouge1_f1": 0.48,
-    "mean_latency_ms": 0.524,
-    "p95_latency_ms": 0.81,
-    "max_latency_ms": 1.063,
-    "median_latency_ms": 0.468,
+    "mean_latency_ms": 0.364,
+    "p95_latency_ms": 0.544,
+    "max_latency_ms": 0.655,
+    "median_latency_ms": 0.321,
     "all_under_2s": true,
     "articles_meeting_rouge_035": 8,
     "all_sentences_3_to_5": true
@@ -80,10 +80,10 @@
     "mean_rougeL_f1": 0.2703,
     "min_rouge1_f1": 0.3566,
     "max_rouge1_f1": 0.5113,
-    "mean_latency_ms": 0.647,
-    "p95_latency_ms": 0.713,
-    "max_latency_ms": 0.727,
-    "median_latency_ms": 0.665,
+    "mean_latency_ms": 0.428,
+    "p95_latency_ms": 0.492,
+    "max_latency_ms": 0.494,
+    "median_latency_ms": 0.425,
     "all_under_2s": true,
     "articles_meeting_rouge_035": 10,
     "all_sentences_3_to_5": true
@@ -106,11 +106,11 @@
         "input_word_count": 132,
         "summary_word_count": 58,
         "compression_ratio": 0.439,
-        "latency_ms": 0.946,
+        "latency_ms": 0.569,
         "under_2_seconds": true,
         "method": "extractive_tfidf_mmr_v1"
       },
-      "e2e_http_latency_ms": 1.063,
+      "e2e_http_latency_ms": 0.655,
       "rouge": {
         "rouge1_precision": 0.5,
         "rouge1_recall": 0.4265,
@@ -137,11 +137,11 @@
         "input_word_count": 141,
         "summary_word_count": 62,
         "compression_ratio": 0.44,
-        "latency_ms": 0.645,
+        "latency_ms": 0.479,
         "under_2_seconds": true,
         "method": "extractive_tfidf_mmr_v1"
       },
-      "e2e_http_latency_ms": 0.662,
+      "e2e_http_latency_ms": 0.494,
       "rouge": {
         "rouge1_precision": 0.3871,
         "rouge1_recall": 0.3529,
@@ -164,5 +164,46 @@
     },
     "null_recommended_track": 6,
     "relevance_note": "aiml_tech_tests.json contains 20 internal AI/ML candidate test scores (no articles or reference summaries). Documented here for completeness per the portal's 'Relevant data' field; kept separate from the ROUGE evaluation."
+  },
+  "week1_lead3_comparison": {
+    "overall": {
+      "week1_lead3_r1": 0.4085,
+      "week2_mmr_r1": 0.4145,
+      "delta_r1": 0.0061,
+      "week1_lead3_r2": 0.1228,
+      "week2_mmr_r2": 0.1261,
+      "delta_r2": 0.0034,
+      "week1_lead3_rl": 0.2735,
+      "week2_mmr_rl": 0.2827,
+      "delta_rl": 0.0092,
+      "week1_pass_035": 17,
+      "week2_pass_035": 18
+    },
+    "english": {
+      "week1_lead3_r1": 0.4063,
+      "week2_mmr_r1": 0.4094,
+      "delta_r1": 0.0032,
+      "week1_lead3_r2": 0.1225,
+      "week2_mmr_r2": 0.1239,
+      "delta_r2": 0.0013,
+      "week1_lead3_rl": 0.2864,
+      "week2_mmr_rl": 0.2951,
+      "delta_rl": 0.0088,
+      "week1_pass_035": 9,
+      "week2_pass_035": 8
+    },
+    "hindi": {
+      "week1_lead3_r1": 0.4106,
+      "week2_mmr_r1": 0.4196,
+      "delta_r1": 0.009,
+      "week1_lead3_r2": 0.123,
+      "week2_mmr_r2": 0.1284,
+      "delta_r2": 0.0054,
+      "week1_lead3_rl": 0.2607,
+      "week2_mmr_rl": 0.2703,
+      "delta_rl": 0.0096,
+      "week1_pass_035": 8,
+      "week2_pass_035": 10
+    }
   }
 }

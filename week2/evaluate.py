@@ -33,7 +33,7 @@ import numpy as np
 import pandas as pd
 
 from app.main import SummarizeRequest, app, health, summarize
-from app.summarizer import compute_rouge
+from app.summarizer import compute_rouge, split_sentences
 
 ROOT = Path(__file__).resolve().parent
 SHARED = ROOT.parent / "shared_data"
@@ -339,11 +339,56 @@ def make_rouge_latency_chart(df: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def compare_with_week1_lead3(df_w2: pd.DataFrame) -> dict:
+    """Directly compare Week 2 FastAPI (TF-IDF+MMR) against Week 1's Lead-3 baseline."""
+    with open(DATA_DIR / "test_articles_20.json", "r", encoding="utf-8") as f:
+        articles = json.load(f)
+
+    lead_rows = []
+    for item in articles:
+        lead3 = " ".join(split_sentences(item["article"])[:3])
+        rg = compute_rouge(lead3, item["reference_summary"], lang=item["language"])
+        lead_rows.append({
+            "article_id": item["id"],
+            "language": item["language"],
+            "rouge1_f1": rg["rouge1_f1"],
+            "rouge2_f1": rg["rouge2_f1"],
+            "rougeL_f1": rg["rougeL_f1"],
+            "ge_035": rg["rouge1_f1"] >= 0.35,
+        })
+    df_w1 = pd.DataFrame(lead_rows)
+
+    def pack(sub1: pd.DataFrame, sub2: pd.DataFrame) -> dict:
+        w1_r1, w2_r1 = float(sub1["rouge1_f1"].mean()), float(sub2["rouge1_f1"].mean())
+        w1_r2, w2_r2 = float(sub1["rouge2_f1"].mean()), float(sub2["rouge2_f1"].mean())
+        w1_rl, w2_rl = float(sub1["rougeL_f1"].mean()), float(sub2["rougeL_f1"].mean())
+        return {
+            "week1_lead3_r1": round(w1_r1, 4),
+            "week2_mmr_r1": round(w2_r1, 4),
+            "delta_r1": round(w2_r1 - w1_r1, 4),
+            "week1_lead3_r2": round(w1_r2, 4),
+            "week2_mmr_r2": round(w2_r2, 4),
+            "delta_r2": round(w2_r2 - w1_r2, 4),
+            "week1_lead3_rl": round(w1_rl, 4),
+            "week2_mmr_rl": round(w2_rl, 4),
+            "delta_rl": round(w2_rl - w1_rl, 4),
+            "week1_pass_035": int(sub1["ge_035"].sum()),
+            "week2_pass_035": int(sub2["rouge1_pass_ge_035"].sum()),
+        }
+
+    return {
+        "overall": pack(df_w1, df_w2),
+        "english": pack(df_w1[df_w1["language"] == "en"], df_w2[df_w2["language"] == "en"]),
+        "hindi": pack(df_w1[df_w1["language"] == "hi"], df_w2[df_w2["language"] == "hi"]),
+    }
+
+
 def main() -> None:
     setup_dirs()
     df, evidence = evaluate_api_on_20_articles()
     tech_summary = analyze_tech_tests()
     evidence["aiml_tech_tests_summary"] = tech_summary
+    evidence["week1_lead3_comparison"] = compare_with_week1_lead3(df)
 
     with open(METRICS_DIR / "week2_api_evidence.json", "w", encoding="utf-8") as f:
         json.dump(evidence, f, indent=2, ensure_ascii=False)
