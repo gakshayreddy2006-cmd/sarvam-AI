@@ -1,21 +1,21 @@
-article_id,language,input_sentences,summary_sentences,latency_ms,rouge1_f1,rouge2_f1,rougeL_f1,ge_035
-ART01,en,7,3,0.475,0.4262,0.1833,0.3443,True
-ART02,en,7,3,0.66,0.4531,0.2222,0.3594,True
-ART03,en,7,3,0.407,0.48,0.1301,0.352,True
-ART04,en,7,3,0.38,0.3761,0.0174,0.2735,True
-ART05,en,7,3,0.405,0.4202,0.1197,0.2857,True
-ART06,en,7,3,0.598,0.359,0.1043,0.2906,True
-ART07,en,7,3,0.647,0.3019,0.0769,0.1887,False
-ART08,en,7,3,0.583,0.4545,0.1296,0.2909,True
-ART09,en,7,3,0.221,0.4144,0.1651,0.2523,True
-ART10,en,7,3,0.427,0.3774,0.0769,0.2264,True
-ART11,hi,7,3,0.669,0.3101,0.0472,0.1705,False
-ART12,hi,7,3,0.464,0.3852,0.1504,0.2815,True
-ART13,hi,7,3,0.725,0.5113,0.1679,0.3459,True
-ART14,hi,7,3,0.626,0.4681,0.2014,0.3688,True
-ART15,hi,7,3,0.845,0.3721,0.1417,0.2946,True
-ART16,hi,7,3,0.555,0.4219,0.0952,0.2031,True
-ART17,hi,7,3,0.558,0.4068,0.0517,0.2203,True
-ART18,hi,7,3,0.608,0.3361,0.1197,0.1849,False
-ART19,hi,7,3,0.605,0.4463,0.1849,0.3306,True
-ART20,hi,7,3,0.569,0.4483,0.0702,0.2069,True
+article_id,language,method,latency_ms,rouge1_f1,rouge2_f1,rougeL_f1,ge_035
+ART01,en,Lead-3 Heuristic,0.005,0.4262,0.1833,0.3443,True
+ART02,en,Lead-3 Heuristic,0.003,0.4531,0.2222,0.3594,True
+ART03,en,Lead-3 Heuristic,0.002,0.48,0.1301,0.352,True
+ART04,en,Lead-3 Heuristic,0.002,0.3761,0.0174,0.2735,True
+ART05,en,Lead-3 Heuristic,0.002,0.4202,0.1197,0.2857,True
+ART06,en,Lead-3 Heuristic,0.002,0.359,0.1043,0.2906,True
+ART07,en,Lead-3 Heuristic,0.002,0.3019,0.0769,0.1887,False
+ART08,en,Lead-3 Heuristic,0.002,0.4545,0.1296,0.2909,True
+ART09,en,Lead-3 Heuristic,0.002,0.4144,0.1651,0.2523,True
+ART10,en,Lead-3 Heuristic,0.001,0.3774,0.0769,0.2264,True
+ART11,hi,Lead-3 Heuristic,0.002,0.3101,0.0472,0.1705,False
+ART12,hi,Lead-3 Heuristic,0.002,0.3852,0.1504,0.2815,True
+ART13,hi,Lead-3 Heuristic,0.002,0.5113,0.1679,0.3459,True
+ART14,hi,Lead-3 Heuristic,0.003,0.4681,0.2014,0.3688,True
+ART15,hi,Lead-3 Heuristic,0.002,0.3721,0.1417,0.2946,True
+ART16,hi,Lead-3 Heuristic,0.005,0.4219,0.0952,0.2031,True
+ART17,hi,Lead-3 Heuristic,0.002,0.4068,0.0517,0.2203,True
+ART18,hi,Lead-3 Heuristic,0.002,0.3361,0.1197,0.1849,False
+ART19,hi,Lead-3 Heuristic,0.002,0.4463,0.1849,0.3306,True
+ART20,hi,Lead-3 Heuristic,0.002,0.4483,0.0702,0.2069,True

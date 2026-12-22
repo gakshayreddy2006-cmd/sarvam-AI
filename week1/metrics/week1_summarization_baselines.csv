@@ -1,0 +1,61 @@
+article_id,language,method,latency_ms,rouge1_f1,rouge2_f1,rougeL_f1,ge_035
+ART01,en,Lead-3 Heuristic,0.005,0.4262,0.1833,0.3443,True
+ART02,en,Lead-3 Heuristic,0.003,0.4531,0.2222,0.3594,True
+ART03,en,Lead-3 Heuristic,0.002,0.48,0.1301,0.352,True
+ART04,en,Lead-3 Heuristic,0.002,0.3761,0.0174,0.2735,True
+ART05,en,Lead-3 Heuristic,0.002,0.4202,0.1197,0.2857,True
+ART06,en,Lead-3 Heuristic,0.002,0.359,0.1043,0.2906,True
+ART07,en,Lead-3 Heuristic,0.002,0.3019,0.0769,0.1887,False
+ART08,en,Lead-3 Heuristic,0.002,0.4545,0.1296,0.2909,True
+ART09,en,Lead-3 Heuristic,0.002,0.4144,0.1651,0.2523,True
+ART10,en,Lead-3 Heuristic,0.001,0.3774,0.0769,0.2264,True
+ART11,hi,Lead-3 Heuristic,0.002,0.3101,0.0472,0.1705,False
+ART12,hi,Lead-3 Heuristic,0.002,0.3852,0.1504,0.2815,True
+ART13,hi,Lead-3 Heuristic,0.002,0.5113,0.1679,0.3459,True
+ART14,hi,Lead-3 Heuristic,0.003,0.4681,0.2014,0.3688,True
+ART15,hi,Lead-3 Heuristic,0.002,0.3721,0.1417,0.2946,True
+ART16,hi,Lead-3 Heuristic,0.005,0.4219,0.0952,0.2031,True
+ART17,hi,Lead-3 Heuristic,0.002,0.4068,0.0517,0.2203,True
+ART18,hi,Lead-3 Heuristic,0.002,0.3361,0.1197,0.1849,False
+ART19,hi,Lead-3 Heuristic,0.002,0.4463,0.1849,0.3306,True
+ART20,hi,Lead-3 Heuristic,0.002,0.4483,0.0702,0.2069,True
+ART01,en,OOF Logistic Regression,0.736,0.4697,0.2308,0.3939,True
+ART02,en,OOF Logistic Regression,0.527,0.4394,0.2,0.3333,True
+ART03,en,OOF Logistic Regression,0.453,0.4122,0.0775,0.2595,True
+ART04,en,OOF Logistic Regression,0.429,0.3761,0.0174,0.2735,True
+ART05,en,OOF Logistic Regression,0.468,0.3089,0.0661,0.2276,False
+ART06,en,OOF Logistic Regression,0.482,0.359,0.1043,0.2906,True
+ART07,en,OOF Logistic Regression,0.433,0.3009,0.0721,0.177,False
+ART08,en,OOF Logistic Regression,0.418,0.4425,0.1261,0.3009,True
+ART09,en,OOF Logistic Regression,0.457,0.4464,0.1636,0.2857,True
+ART10,en,OOF Logistic Regression,0.426,0.4404,0.1121,0.2752,True
+ART11,hi,OOF Logistic Regression,0.444,0.4662,0.2137,0.391,True
+ART12,hi,OOF Logistic Regression,0.727,0.3852,0.1504,0.2815,True
+ART13,hi,OOF Logistic Regression,0.878,0.5113,0.1679,0.3459,True
+ART14,hi,OOF Logistic Regression,0.648,0.4681,0.2014,0.3688,True
+ART15,hi,OOF Logistic Regression,0.431,0.4179,0.1364,0.3134,True
+ART16,hi,OOF Logistic Regression,0.617,0.4531,0.1587,0.2656,True
+ART17,hi,OOF Logistic Regression,0.423,0.4426,0.1167,0.2787,True
+ART18,hi,OOF Logistic Regression,0.403,0.3902,0.1157,0.2114,True
+ART19,hi,OOF Logistic Regression,0.387,0.4567,0.128,0.2677,True
+ART20,hi,OOF Logistic Regression,0.476,0.4915,0.1207,0.2203,True
+ART01,en,OOF Decision Tree (d=3),0.441,0.4219,0.1905,0.3281,True
+ART02,en,OOF Decision Tree (d=3),0.357,0.4531,0.2222,0.3594,True
+ART03,en,OOF Decision Tree (d=3),0.431,0.48,0.1301,0.352,True
+ART04,en,OOF Decision Tree (d=3),0.341,0.3761,0.0174,0.2735,True
+ART05,en,OOF Decision Tree (d=3),0.433,0.4202,0.1197,0.2857,True
+ART06,en,OOF Decision Tree (d=3),0.883,0.359,0.1043,0.2906,True
+ART07,en,OOF Decision Tree (d=3),0.619,0.2727,0.0556,0.1636,False
+ART08,en,OOF Decision Tree (d=3),0.454,0.4425,0.1261,0.3009,True
+ART09,en,OOF Decision Tree (d=3),0.376,0.4144,0.1651,0.2523,True
+ART10,en,OOF Decision Tree (d=3),0.436,0.4587,0.0748,0.2936,True
+ART11,hi,OOF Decision Tree (d=3),0.458,0.3433,0.1364,0.2687,False
+ART12,hi,OOF Decision Tree (d=3),0.487,0.3852,0.1504,0.2815,True
+ART13,hi,OOF Decision Tree (d=3),0.36,0.5113,0.1679,0.3459,True
+ART14,hi,OOF Decision Tree (d=3),0.399,0.4681,0.2014,0.3688,True
+ART15,hi,OOF Decision Tree (d=3),0.389,0.4179,0.1364,0.3134,True
+ART16,hi,OOF Decision Tree (d=3),0.421,0.4219,0.0952,0.2031,True
+ART17,hi,OOF Decision Tree (d=3),0.389,0.4068,0.0517,0.2203,True
+ART18,hi,OOF Decision Tree (d=3),0.428,0.3902,0.1157,0.2114,True
+ART19,hi,OOF Decision Tree (d=3),0.343,0.4463,0.1849,0.3306,True
+ART20,hi,OOF Decision Tree (d=3),0.443,0.4483,0.0702,0.2069,True

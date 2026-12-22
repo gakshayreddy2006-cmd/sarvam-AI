@@ -1,4 +1,4 @@
-# Sarvam AI Startup — AI/ML Internship Repository (Revised)
+# Sarvam AI Startup — AI/ML Internship Repository
 
 **Candidate:** Akshay Reddy (`gakshayreddy2006-cmd`)  
 **Program:** Cynaris 1-Month AI / ML Internship  
@@ -6,21 +6,16 @@
 
 ---
 
-## Repository Structure (Coherent Week 1 → Week 2 Pipeline)
+## Repository Structure (Standalone & Coherent Week 1 → Week 2)
 
-| Folder | Milestone | Key Deliverables | Status |
+| Folder | Milestone | Key Deliverables | Verified Status |
 | :--- | :--- | :--- | :---: |
-| [`week1/`](./week1/) | **Week 1 (Revised) — Leakage Audit, Dataset Prep & Baselines** | Justified pivot (`0` text columns in provided files), **leakage audit & ablation** (removed exact `16/16` ticket-join leakage), leak-free 50-fold CV + 70/30 baselines vs Dummy (`68%` → `77.2%` LR / `80.4%` DT), curated 20-article EN+HI corpus (`summarization_corpus_20.json`), **Lead-3 NLP baseline (`0.4085` ROUGE-1)**, notebook, charts, and 1-page PDF. | Revised |
-| [`week2/`](./week2/) | **Week 2 (Revised) — FastAPI Summarization API & Evaluation** | Upgrades Week 1's Lead-3 baseline into a **FastAPI REST service** (`TF-IDF + position + MMR`, `/health`, `/summarize`, live Swagger `/docs`), direct **Week 1 → Week 2 delta table** (`+0.0061` ROUGE-1, Hindi `8/10 → 10/10`), zero test-set tuning, latency evidence log, separate `aiml_tech_tests.json` analysis, and 2-page PDF. | Revised |
+| [`week1/`](./week1/) | **Week 1 — Bilingual NLP Dataset Prep & Leak-Free Baselines** | Standalone `text_utils.py` + pipeline, inventory of 3 provided files (`0` text cols + ticket-churn overlap flagged), `summarization_corpus_20.json` (10 EN + 10 HI → 140 sentences), **5-Fold GroupKFold** baselines (`Dummy` 57.1%, **LR `67.9%` / AUC `0.733`**, `DT` 64.3%), downstream OOF ROUGE-1 (**`0.4239`**), Lead-3 (`0.4085`), notebook, charts, and 1-page PDF. | Standalone Tested (`EXIT 0`) |
+| [`week2/`](./week2/) | **Week 2 — FastAPI Summarization API & Evaluation** | FastAPI REST service (`/health`, `/summarize`, live Swagger `/docs`), Devanagari-safe TF-IDF+MMR engine, **automated tests (`tests/test_api.py`, 4/4 passing)**, direct comparison against all 3 Week 1 baselines, 20-article evaluation (`ROUGE-1 = 0.4145`, `18/20` ≥ 0.35, Hindi `10/10`, mean latency `0.41 ms`), separate `aiml_tech_tests.json` analysis, and 2-page PDF. | Tested (`4/4` PASS) |
 
 ---
 
-## Key Verified Results
+## Key Verified Metrics
 
-| Stage | Metric | Result | Notes |
-| :--- | :--- | :--- | :--- |
-| **Week 1 (Tabular Audit)** | Ticket-join leakage | **Detected & removed** | 16/16 ticketed users == 16/16 churned (`AUC = 1.000` rejected) |
-| **Week 1 (Leak-Free Tabular)** | 50-fold CV accuracy | **LR `77.2%` / DT `80.4%`** | vs Dummy floor `68.0%` (pre-event account features only) |
-| **Week 1 (Primary NLP)** | Lead-3 baseline | **ROUGE-1 `0.4085`** | `17/20` ≥ 0.35 (EN `9/10`, HI `8/10`) |
-| **Week 2 (FastAPI Upgrade)** | TF-IDF + MMR API | **ROUGE-1 `0.4145`** | `+0.0061` vs Week 1 (`18/20` ≥ 0.35, HI **`10/10`**) |
-| **Week 2 (SLA & Docs)** | Latency / Swagger | **`0.40 ms` mean / `0.66 ms` max** | << `2000 ms` SLA · `/docs` HTTP `200` |
+- **Week 1 (5-Fold GroupKFold by `article_id`, zero sentence leakage):** Logistic Regression `67.9% ± 9.3%` acc (F1 `0.574`, AUC `0.733`, OOF **ROUGE-1 `0.4239`**) vs Decision Tree `64.3%` (OOF `0.4169`) vs Dummy `57.1%` vs Lead-3 `0.4085`.
+- **Week 2 (FastAPI REST API, unsupervised TF-IDF+MMR):** **ROUGE-1 `0.4145`** (`18/20` ≥ 0.35, Hindi `10/10`), latency **`0.41 ms` mean / `0.81 ms` max** (<< `2000 ms` SLA), Swagger `/docs` HTTP `200`, `4/4` unit tests passing.
